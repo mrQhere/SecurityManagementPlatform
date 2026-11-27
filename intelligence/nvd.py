@@ -13,7 +13,7 @@ NVD CVE Sync — Full Database Mode
 import logging
 import time
 import requests
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from intelligence.cisa import load_intel_cache, save_intel_cache
 from tools.db_manager import add_cve
 from tools.alert_engine import process_cve_alert
@@ -346,7 +346,7 @@ def _full_sync(is_initial: bool, smtp_ok: bool, start_index: int = 0, cache: dic
 
 def _incremental_sync(is_initial: bool, smtp_ok: bool) -> int:
     """Fetch only CVEs published in the last 30 days."""
-    now       = datetime.utcnow()
+    now       = datetime.now(timezone.utc)
     pub_start = (now - timedelta(days=30)).strftime("%Y-%m-%dT00:00:00.000")
     pub_end   = now.strftime("%Y-%m-%dT23:59:59.999")
 

@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from enum import Enum
 from typing import List, Optional
 from pydantic import BaseModel, Field
@@ -17,7 +17,7 @@ class EngagementBase(BaseModel):
     end_date: Optional[datetime] = None
     status: EngagementStatus = Field(default=EngagementStatus.ACTIVE)
     created_by: str
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     team_members: List[str] = Field(default_factory=list)
 
 class Engagement:

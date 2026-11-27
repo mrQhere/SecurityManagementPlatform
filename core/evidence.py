@@ -2,7 +2,7 @@ import os
 import uuid
 import json
 import logging
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Dict, Tuple
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 import secrets
@@ -49,7 +49,7 @@ class EvidenceStore:
         metadata["type"] = evidence_type
         metadata["size_bytes"] = len(data)
         metadata["sha256"] = hashlib.sha256(data).hexdigest()
-        metadata["created_at"] = datetime.utcnow().isoformat()
+        metadata["created_at"] = datetime.now(timezone.utc).isoformat()
         
         encrypted_data = self._encrypt(data)
         

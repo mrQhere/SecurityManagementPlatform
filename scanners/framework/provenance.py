@@ -1,5 +1,5 @@
 from typing import Dict
-from datetime import datetime
+from datetime import datetime, timezone
 
 class ProvenanceRecorder:
     def __init__(self):
@@ -26,7 +26,7 @@ class ProvenanceRecorder:
             "status": execution_data.get("status"),
             "raw_output_hash": execution_data.get("raw_output_hash"),
             "parser_version": execution_data.get("parser_version"),
-            "recorded_at": datetime.utcnow().isoformat()
+            "recorded_at": datetime.now(timezone.utc).isoformat()
         }
         return record_id
     

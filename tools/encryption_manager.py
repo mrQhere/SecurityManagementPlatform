@@ -9,7 +9,7 @@ import base64
 import hashlib
 import logging
 import secrets
-from datetime import datetime
+from datetime import datetime, timezone
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 from cryptography.hazmat.primitives import hashes
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -62,7 +62,7 @@ def _audit_log(action: str, details: str = ""):
     """Audit logging for key operations."""
     os.makedirs(os.path.dirname(AUDIT_LOG_FILE), exist_ok=True)
     with open(AUDIT_LOG_FILE, "a") as f:
-        ts = datetime.utcnow().isoformat()
+        ts = datetime.now(timezone.utc).isoformat()
         f.write(f"{ts} - ACTION: {action} - {details}\n")
 
 def validate_password_complexity(password: str) -> tuple:

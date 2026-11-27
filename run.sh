@@ -22,12 +22,11 @@ fi
 source "$SCRIPT_DIR/venv/bin/activate"
 
 # ── SQLCipher check ───────────────────────────────────────────────────────────
-if ! python3 -c "from pysqlcipher3 import dbapi2" 2>/dev/null; then
- echo -e "${RED} FATAL: pysqlcipher3 is not installed.${RESET}"
+if ! python3 -c "from pysqlcipher3 import dbapi2" 2>/dev/null && ! python3 -c "import sqlcipher3" 2>/dev/null; then
+ echo -e "${RED} FATAL: Neither sqlcipher3 nor pysqlcipher3 is installed.${RESET}"
  echo -e " SMP requires SQLCipher for encrypted-at-rest storage.\n"
- echo -e " Fix (Ubuntu 24.04+): sudo apt install libsqlcipher-dev libsqlcipher0t64"
- echo -e " Fix (Ubuntu 22.04): sudo apt install libsqlcipher-dev libsqlcipher0"
- echo -e " Then: pip install pysqlcipher3\n"
+ echo -e " Fix: pip install sqlcipher3-binary"
+ echo -e " Or (Ubuntu 24.04+): sudo apt install libsqlcipher-dev libsqlcipher0t64 && pip install pysqlcipher3\n"
  exit 1
 fi
 

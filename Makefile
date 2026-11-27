@@ -19,7 +19,7 @@ docker-shell:
 	docker exec -it smp /bin/bash
 
 docker-health:
-	curl -s http://localhost:8000/api/v7/health | python3 -m json.tool
+	curl -s http://localhost:8000/api/v6/health | python3 -m json.tool
 
 docker-clean:
 	docker compose down -v

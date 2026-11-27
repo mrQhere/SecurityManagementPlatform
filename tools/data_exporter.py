@@ -216,13 +216,13 @@ class DataExporter:
         
         record = ExportAuditRecord(
             export_id=export_id,
-            timestamp=datetime.datetime.utcnow().isoformat(),
+            timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(),
             operator=operator,
             engagement_id=engagement_id,
             export_format=export_format.name,
             output_path=output_path,
             sha256_hash=sha256_hash,
-            gate_confirmed_at=gate_confirmed_at or datetime.datetime.utcnow().isoformat()
+            gate_confirmed_at=gate_confirmed_at or datetime.datetime.now(datetime.timezone.utc).isoformat()
         )
         self._write_audit_record(record)
 

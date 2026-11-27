@@ -138,7 +138,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
         python-jose[cryptography] \
         slowapi \
         pydantic \
-        pysqlcipher3 \
+        sqlcipher3-binary \
         shodan \
         python-dateutil \
         colorama \

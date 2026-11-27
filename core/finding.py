@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from enum import Enum
 from typing import Optional, Dict, Any, List, Set, Union
 from pydantic import BaseModel, Field
@@ -40,8 +40,8 @@ class FindingBase(BaseModel):
     validation: Optional[str] = None
     status: FindingStatus = Field(default=FindingStatus.OPEN)
     provenance: Optional[Dict[str, Any]] = None
-    first_observed_at: datetime = Field(default_factory=datetime.utcnow)
-    last_observed_at: datetime = Field(default_factory=datetime.utcnow)
+    first_observed_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    last_observed_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     occurrence_count: int = 1
 
 class Finding:

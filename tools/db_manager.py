@@ -5,8 +5,12 @@ try:
     from pysqlcipher3 import dbapi2 as sqlite3
     SQLCIPHER_AVAILABLE = True
 except ImportError:
-    import sqlite3  # type: ignore
-    SQLCIPHER_AVAILABLE = False
+    try:
+        from sqlcipher3 import dbapi2 as sqlite3
+        SQLCIPHER_AVAILABLE = True
+    except ImportError:
+        import sqlite3  # type: ignore
+        SQLCIPHER_AVAILABLE = False
 import shutil
 import time
 import zipfile

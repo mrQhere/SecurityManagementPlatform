@@ -1,5 +1,5 @@
 import uuid
-from datetime import datetime
+from datetime import datetime, timezone
 from enum import Enum
 from typing import Optional, Dict, Any, List
 from pydantic import BaseModel, Field
@@ -34,7 +34,7 @@ class ObservationBase(BaseModel):
     raw_value: Optional[Dict[str, Any]] = None
     normalized_value: Optional[Dict[str, Any]] = None
     confidence: float = Field(default=0.5, ge=0.0, le=1.0)
-    observed_at: datetime = Field(default_factory=datetime.utcnow)
+    observed_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     evidence_ids: List[str] = Field(default_factory=list)
     raw_output_hash: Optional[str] = None
     parser_version: Optional[str] = None

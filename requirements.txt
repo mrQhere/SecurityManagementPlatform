@@ -7,7 +7,7 @@ packaging==26.3
 playwright==1.62.0
 psutil==7.2.2
 pydantic==2.12.5
-pysqlcipher3==1.2.0
+sqlcipher3-binary>=0.6.0
 pytest==9.1.1
 python-jose==3.5.0
 python-owasp-zap-v2.4==0.1.0

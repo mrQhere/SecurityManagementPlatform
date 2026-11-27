@@ -40,7 +40,7 @@ class NVDAdapter(IntelAdapter):
         return {
             "source": "NVD",
             "version": "2.0",
-            "timestamp": datetime.datetime.utcnow().isoformat()
+            "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat()
         }
 
 
@@ -59,7 +59,7 @@ class KEVAdapter(IntelAdapter):
         return {
             "source": "CISA_KEV",
             "version": "1.0",
-            "timestamp": datetime.datetime.utcnow().isoformat()
+            "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat()
         }
 
 
@@ -78,7 +78,7 @@ class EPSSAdapter(IntelAdapter):
         return {
             "source": "EPSS",
             "version": "1.0",
-            "timestamp": datetime.datetime.utcnow().isoformat()
+            "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat()
         }
 
 
